@@ -1,101 +1,222 @@
-<!DOCTYPE html>
-<html lang="en" manifest="Cache.manifest">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>alaa mohamed 01001550618</title>
-<script>
-      if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
-        window.location.replace("cache.html");
+<!doctype html>
+<html manifest="ps5unikit.appcache?v=1">
+  <head>
+    <style>
+html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #0b0d10;
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+      /* ── Cache screen ────────────────────────────────────────────── */
+      #cache-screen {
+        display: none;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        padding: 32px 24px;
+        -webkit-flex-direction: column;
+        flex-direction: column;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-justify-content: center;
+        justify-content: center;
       }
-</script>
-<style>
+      #cache-screen.visible {
+        display: -webkit-flex;
+        display: flex;
+      }
+      #cache-title {
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #c1c2c5;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      #cache-bar-wrap {
+        width: 100%;
+        max-width: 460px;
+        height: 22px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 11px;
+        border: 1px solid rgba(180,185,205,0.20);
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 12px;
+      }
+      #cache-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: #4a4d55;
+        border-radius: 11px;
+        -webkit-transition: width 0.3s ease;
+        transition: width 0.3s ease;
+      }
+      #cache-bar-fill.done {
+        background: #4a4d55;
+      }
+      #cache-bar-label {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #c1c2c5;
+        pointer-events: none;
+      }
+      #cache-bar-label.done {
+        color: #c1c2c5;
+      }
+      #cache-status {
+        font-size: 12px;
+        letter-spacing: 1px;
+        color: #9296a4;
+        text-align: center;
+        margin-top: 6px;
+        min-height: 1.4em;
+      }
+      #cache-status.ready {
+        color: #51cf66;
+        font-size: 13px;
+        letter-spacing: 2px;
+      }
+      #cache-status.error {
+        color: #ff6b6b;
+      }
 
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#0c0c0f;color:#fff;font:16px/1.45 Arial,sans-serif}
-body{min-height:100vh;display:flex;flex-direction:column}
-h1{font-size:30px;margin:0 0 2px;color:#eceff4;font-weight:600}
-#stage{font-size:24px;padding:9px 13px;border-radius:6px;margin-bottom:12px;background:#1b2430;border-left:8px solid #5e81ac}
-#stage.ok{background:#16281c;border-left-color:#47c76a;color:#b8f0c6}
-#stage.bad{background:#1b2430;border-left-color:#5e81ac;color:#d8dee9}
-#scr{font-size:15px;color:#6d7788;margin:0 0 10px;white-space:pre;overflow:hidden;min-height:1.3em}
-#nav{display:none !important;margin:0 0 14px}
-#nav a{display:inline-block;margin:0 12px 8px 0;padding:10px 18px;background:#1b2430;border:2px solid #3b4756;border-radius:6px;color:#d8dee9;text-decoration:none;font-size:20px}
-#nav a.primary{border-color:#5e81ac;background:#223146;color:#cfe3ff}
-#nav a.hot{border-color:#52647c;background:#202d40;color:#dce8f7}
-#nav a.one{display:block;font-size:30px;font-weight:700;padding:20px 26px;margin:0 0 12px;border-color:#5e81ac;background:#223146;color:#cfe3ff}
-#nav a.one.hot{border-color:#52647c;background:#202d40;color:#dce8f7}
-body.quiet #nav a.extra{display:none}
-#nav a:focus{outline:3px solid #ebcb8b}
-#arm{font-size:26px;padding:24px 6px;color:#ebcb8b}
-#wrap{overflow-x:auto;display:none !important}
-table{border-collapse:collapse;width:100%;min-width:640px}
-thead th{position:sticky;top:0;background:#131922;color:#8fa1b3;text-align:left;font-size:17px;padding:8px 10px;border-bottom:2px solid #2a3340;z-index:2}
-td{padding:9px 10px;vertical-align:top;border-bottom:1px solid #1d232c}
-td.n{width:2.6em;color:#55606e;font-size:17px}
-td.k{width:12em;color:#cfd8e3;font-weight:700}
-td.k .cls{display:block;color:#61708a;font-weight:400;font-size:15px}
-td.st{width:4.6em;font-weight:700;font-size:25px}
-td.st.PASS{color:#47c76a}
-td.st.FAIL{color:#cfd8e3}
-td.st.SKIP{color:#8f7a3f}
-td.st.RUN{color:#ebcb8b}
-td.d{color:#aeb8c6;font-size:19px;word-break:break-word;white-space:pre-wrap}
-td.d .why{color:#aeb8c6}
-td.d .note{color:#7fb7d4;display:block;font-size:17px}
-td.d .pu{color:#6b7a8c;display:block;font-size:15px;margin-top:3px}
-td.d .ev{color:#5a6472;display:block;font-size:15px;margin-top:3px}
-body.quiet h1,body.quiet #wrap,body.quiet #stage,body.quiet td.d .pu,body.quiet td.d .ev{display:none}
-body.quiet #scr{box-sizing:border-box;width:auto;max-width:none;height:auto;overflow:auto;font-size:14px;line-height:1.3;color:#fff;background:inherit;border:1px solid #202125;box-shadow:none;border-radius:5px;padding:8px;margin:8px;display:block;min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;font:16px/1.35 monospace;white-space:pre-wrap}
-body.quiet tr:not(.r-FAIL) td.d .note{display:none}
-body.quiet tr:not(.r-FAIL) td.d > span:first-child{display:box;overflow:hidden;-webkit-line-clamp:1;-webkit-box-orient:vertical}
-body.quiet #stage{font-size:34px}
-#main-content{position:relative;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;box-sizing:border-box}
-#main-content > .app-view{position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .3s ease-in-out}
-#main-content > .app-view.selected{opacity:1 !important;pointer-events:auto !important}
-#console-view{display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
-#Header,#footer{display:block}
-body.quiet{display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100vh;padding:0;margin:0;overflow:hidden;align-items:stretch;justify-content:stretch;background:#0c0c0f;color:#fff;font-family:Arial,sans-serif}
-body.quiet #Header{display:block;padding:.5rem;text-align:center}
-body.quiet #Header h1{display:block;margin:.5rem 0;color:#fff;font-size:2rem;font-weight:bold}
-body.quiet #Header p{margin:.25rem 0;color:#ccc;font-size:1rem}
-body.quiet #footer{display:block;padding:.5rem;color:#ccc;text-align:center;font-size:.8rem}
-#scr,#console{display:none !important}
-#liveLog{position:absolute;z-index:1000;top:76px;left:2rem;right:2rem;box-sizing:border-box;height:1.45em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;padding:0 .5rem;color:#fff;font:700 14px/1.45 monospace;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none}
-footer{position:fixed;bottom:0;left:0;right:0;padding:13px 8px;text-align:center;background:rgba(12,12,15,.94);color:#d6d6d6;font-size:13px}
-</style>
-</head>
+      /* ── Exploit console ─────────────────────────────────────────── */
+      #console {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 20px;
+        font-size: 12px;
+        overflow: auto;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        font-family: 'Lucida Console', 'Courier New', 'Menlo';
+        background-color: #131416;
+        color: #c1c2c5;
+      }
+    </style>
+    <title>Wobkot</title>
+  </head>
+  <body>
 
-<body class="quiet">
-<div id="Header">
-  <h1>alaa mohamed 01001550618</h1>
-  <p>01001550618 01270161099</p>
-</div>
-<div id="main-content">
-  <div id="console-view" class="app-view selected">
-    
-    <h1>alaa mohamed 01001550618</h1>
-    <div id="reboot"></div>
-    <div id="verdict"></div>
-    <div id="danger"></div>
-    <div id="stage">Starting WebKit...</div>
-    <div id="vitals"></div>
-    <div id="cfg"></div>
-    <pre id="early"></pre>
-    <div id="nav"></div>
-    <div hidden id="arm"></div>
-    <div id="wrap">
-      <table><thead><tr><th>#</th><th>test</th><th>st</th><th>result</th></tr></thead><tbody id="rows"></tbody></table>
+    <!-- Cache screen (shown on first load) -->
+    <div id="cache-screen">
+      <div id="cache-title">PSUniKit — Caching</div>
+      <div id="cache-bar-wrap">
+        <div id="cache-bar-fill"></div>
+        <div id="cache-bar-label">0%</div>
+      </div>
+      <div id="cache-status">Loading...</div>
     </div>
-    <div id="tally"></div>
-    <div id="summary"></div>
-  </div>
-  <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
-</div>
-<pre id="scr" aria-label="Host log" hidden></pre>
-<div id="console" hidden></div>
-<footer>alaa mohamed 01001550618</footer>
-<script src="src/main.js" defer></script>
-</body>
 
+    <!-- Exploit console (shown during offline run) -->
+    <pre id="console"></pre>
+
+    <script>
+    (function() {
+      var cache = window.applicationCache;
+      if (!cache) return; // browser does not support AppCache
+
+      var screen  = document.getElementById('cache-screen');
+      var fill    = document.getElementById('cache-bar-fill');
+      var label   = document.getElementById('cache-bar-label');
+      var status  = document.getElementById('cache-status');
+      var mainScript = document.getElementById('main-script');
+
+      function showCacheScreen() {
+        screen.className = 'visible';
+        // Hide console (only needed for the exploit)
+        document.getElementById('console').style.display = 'none';
+      }
+
+      function setProgress(pct) {
+        fill.style.width = pct + '%';
+        label.textContent = pct + '%';
+        if (pct >= 100) {
+          fill.className = 'done';
+          label.className = 'done';
+        }
+      }
+
+      // Already cached → load exploit directly
+      if (cache.status === cache.IDLE || cache.status === cache.OBSOLETE) {
+        loadMainScript();
+        return;
+      }
+
+      // Caching in progress → show progress screen
+      showCacheScreen();
+      status.textContent = 'Downloading files...';
+
+      cache.addEventListener('progress', function(e) {
+        if (e.lengthComputable && e.total > 0) {
+          setProgress(Math.round(e.loaded / e.total * 100));
+        } else {
+          setProgress(Math.min(99, (e.loaded || 1) * 7));
+        }
+      });
+
+      cache.addEventListener('cached', function() {
+        setProgress(100);
+        status.className = 'ready';
+        status.textContent = 'Cache installed';
+      });
+
+      cache.addEventListener('noupdate', function() {
+        // Cache up to date → run exploit
+        screen.className = '';
+        document.getElementById('console').style.display = '';
+        loadMainScript();
+      });
+
+      cache.addEventListener('updateready', function() {
+        cache.swapCache();
+        screen.className = '';
+        document.getElementById('console').style.display = '';
+        loadMainScript();
+      });
+
+      cache.addEventListener('error', function() {
+        if (cache.status === cache.IDLE || cache.status === cache.OBSOLETE) {
+          // Offline, cache present → run
+          screen.className = '';
+          document.getElementById('console').style.display = '';
+          loadMainScript();
+        } else {
+          showCacheScreen();
+          setProgress(0);
+          fill.className = '';
+          label.className = '';
+          status.className = 'error';
+          status.textContent = 'Cache error — clear browser data and restart';
+        }
+      });
+
+      function loadMainScript() {
+        var s = document.createElement('script');
+        s.src = 'src/main.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+    })();
+    </script>
+  </body>
 </html>
