@@ -4,6 +4,7 @@ CACHE MANIFEST
 
 CACHE:
 index.html
+background.jpg
 src/main.js
 src/misc.js
 src/lapse.js
